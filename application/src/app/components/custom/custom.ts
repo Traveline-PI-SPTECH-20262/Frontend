@@ -20,8 +20,8 @@ export class CustomComponent implements OnChanges {
   preferenciasCarregadas = false;
   erroNotificacao = '';
   kpisSelecionados: KpiVisibilidade = {
-    totalTuristas: true, viaAerea: true, viaTerrestre: true,
-    viaMaritima: true, viaFluvial: true, paisesEmissores: true
+    evolucaoDemanda: true, mercadosDestaque: true, participacaoMercados: true,
+    sazonalidadeTuristica: true, preferenciaTransporte: true, distribuicaoGeografica: true
   };
 
   constructor(
@@ -50,12 +50,12 @@ export class CustomComponent implements OnChanges {
         this.temaSelecionado = 'escuro';
         if (dados.temaClaro) this.temaSelecionado = 'claro';
         this.kpisSelecionados = {
-          totalTuristas: Boolean(dados.totalTuristas),
-          viaAerea: Boolean(dados.viaAerea),
-          viaTerrestre: Boolean(dados.viaTerrestre),
-          viaMaritima: Boolean(dados.viaMaritima),
-          viaFluvial: Boolean(dados.viaFluvial),
-          paisesEmissores: Boolean(dados.paisesEmissores)
+          evolucaoDemanda: Boolean(dados.evolucaoDemanda),
+          mercadosDestaque: Boolean(dados.mercadosDestaque),
+          participacaoMercados: Boolean(dados.participacaoMercados),
+          sazonalidadeTuristica: Boolean(dados.sazonalidadeTuristica),
+          preferenciaTransporte: Boolean(dados.preferenciaTransporte),
+          distribuicaoGeografica: Boolean(dados.distribuicaoGeografica)
         };
         this.carregando = false;
         this.cdr.detectChanges();

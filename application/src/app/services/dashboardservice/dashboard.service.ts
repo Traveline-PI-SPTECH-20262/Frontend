@@ -13,8 +13,8 @@ export interface LinhaGrafico {
 export interface DashboardKpi {
   chave: keyof KpiVisibilidade;
   titulo: string;
-  valor: number;
-  variacao: number | null;
+  valor: string;
+  detalhe: string;
   icone: string;
 }
 

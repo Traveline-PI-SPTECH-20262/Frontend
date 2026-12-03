@@ -1,5 +1,4 @@
 <div class="kpi">
-
     <div class="kpi-header">
         <div class="kpi-icon">
             {{ icone }}
@@ -12,12 +11,6 @@
         {{ valor }}
     </strong>
 
-        @if (detalhe) {
-        <span class="kpi-detalhe">{{ detalhe }}</span>
-    } @else {
-        <span class="kpi-variation">
-            ↑ {{ variacao }} vs. período anterior
-        </span>
-    }
+    <span class="kpi-detalhe">{{ detalhe }}</span>
 
 </div>

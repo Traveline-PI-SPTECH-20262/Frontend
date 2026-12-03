@@ -32,10 +32,12 @@
         <button type="button" (click)="carregar()">Tentar novamente</button>
     } @else if(dados){
             <section class="kpis">
-                @for(kpi of dados.kpis; track kpi.chave){
-                    <div [hidden]="!configuracoes.kpis[kpi.chave]">
-                        <app-kpi-card [titulo]="kpi.titulo" [valor]="numero(kpi.valor)" [icone]="kpi.icone" [detalhe]="detalheKpi(kpi.variacao)"></app-kpi-card>
-                    </div>
+                @for (kpi of dados.kpis; track kpi.chave) {
+                    @if (configuracoes.kpis[kpi.chave]) {
+                        <div>
+                            <app-kpi-card [titulo]="kpi.titulo" [valor]="kpi.valor" [icone]="kpi.icone" [detalhe]="kpi.detalhe"></app-kpi-card>
+                        </div>
+                    }
                 }
             </section>
 

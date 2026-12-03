@@ -7,12 +7,12 @@ export type Tema = 'claro' | 'escuro' | 'automatico';
 
 
 export interface KpiVisibilidade {
-  totalTuristas: boolean;
-  viaAerea: boolean;
-  viaTerrestre: boolean;
-  viaMaritima: boolean;
-  viaFluvial: boolean;
-  paisesEmissores: boolean;
+  evolucaoDemanda: boolean;
+  mercadosDestaque: boolean;
+  participacaoMercados: boolean;
+  sazonalidadeTuristica: boolean;
+  preferenciaTransporte: boolean;
+  distribuicaoGeografica: boolean;
 }
 
 @Injectable({
@@ -24,12 +24,12 @@ export class ConfiguracoesService {
 
 
   kpis: KpiVisibilidade = {
-    totalTuristas: true,
-    viaAerea: true,
-    viaTerrestre: true,
-    viaMaritima: true,
-    viaFluvial: true,
-    paisesEmissores: true
+    evolucaoDemanda: true,
+    mercadosDestaque: true,
+    participacaoMercados: true,
+    sazonalidadeTuristica: true,
+    preferenciaTransporte: true,
+    distribuicaoGeografica: true
   };
 
   constructor(@Inject(DOCUMENT) private document: Document) {

@@ -49,12 +49,12 @@ export class Login {
           this.authService.salvarPreferencias(preferencias);
           const dados = response.preferencias;
           const kpis: KpiVisibilidade = {
-            totalTuristas: Boolean(dados.totalTuristas),
-            viaAerea: Boolean(dados.viaAerea),
-            viaTerrestre: Boolean(dados.viaTerrestre),
-            viaMaritima: Boolean(dados.viaMaritima),
-            viaFluvial: Boolean(dados.viaFluvial),
-            paisesEmissores: Boolean(dados.paisesEmissores)
+            evolucaoDemanda: Boolean(dados.evolucaoDemanda),
+            mercadosDestaque: Boolean(dados.mercadosDestaque),
+            participacaoMercados: Boolean(dados.participacaoMercados),
+            sazonalidadeTuristica: Boolean(dados.sazonalidadeTuristica),
+            preferenciaTransporte: Boolean(dados.preferenciaTransporte),
+            distribuicaoGeografica: Boolean(dados.distribuicaoGeografica)
           };
           this.configuracoes.salvarPreferencias(dados.temaClaro ? 'claro' : 'escuro', kpis);
           if (usuario.cargo === 'Administrador') {

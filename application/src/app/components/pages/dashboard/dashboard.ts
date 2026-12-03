@@ -7,7 +7,7 @@ import { DoughnutChart } from '../../charts/doughnut-chart/doughnut-chart';
 import { BarStandingChart } from '../../charts/bar-standing-chart/bar-standing-chart';
 import { KpiCard } from '../../kpi-card/kpi-card';
 import { Header } from '../../header/header';
-import { ConfiguracoesService } from '../../../services/services/configuracoes';
+import { ConfiguracoesService, KpiVisibilidade } from '../../../services/services/configuracoes';
 import { AuthService } from '../../../services/userservices/auth.service';
 import { DashboardService, DashboardDados, LinhaGrafico } from '../../../services/dashboardservice/dashboard.service';
 import { ModalAnalise, TipoAnalise } from '../../modal/modal-analise/modal-analise';
@@ -76,6 +76,9 @@ export class Dashboard implements OnInit {
     }
 
     this.dados = dados;
+    
+    // console.log('DADOS RECEBIDOS:', dados);
+    // console.log('KPIS RECEBIDAS:', dados.kpis);
 
     if (dados.semDados) this.dados = this.dadosVazios();
 
@@ -101,12 +104,12 @@ export class Dashboard implements OnInit {
     return {
       planilha: null, semDados: true, periodo: '', ano: 0, anoAnterior: 0,
       kpis: [
-        { chave: 'totalTuristas', titulo: 'Total de turistas', valor: 0, variacao: null, icone: '👤' },
-        { chave: 'viaAerea', titulo: 'Via aérea', valor: 0, variacao: null, icone: '🛬' },
-        { chave: 'viaTerrestre', titulo: 'Via terrestre', valor: 0, variacao: null, icone: '🚗' },
-        { chave: 'viaMaritima', titulo: 'Via marítima', valor: 0, variacao: null, icone: '🛥️' },
-        { chave: 'viaFluvial', titulo: 'Via fluvial', valor: 0, variacao: null, icone: '🌊' },
-        { chave: 'paisesEmissores', titulo: 'Países emissores', valor: 0, variacao: null, icone: '🌎' }
+          { chave: 'evolucaoDemanda', titulo: 'Evolução da demanda', valor: '—', detalhe: 'Sem dados disponíveis', icone: '📈' },
+          { chave: 'mercadosDestaque', titulo: 'Mercado emissor em destaque', valor: '—', detalhe: 'Sem dados disponíveis', icone: '🌎' },
+          { chave: 'participacaoMercados', titulo: 'Participação dos mercados', valor: '—', detalhe: 'Sem dados disponíveis', icone: '📊' },
+          { chave: 'sazonalidadeTuristica', titulo: 'Sazonalidade turística', valor: '—', detalhe: 'Sem dados disponíveis', icone: '📅' },
+          { chave: 'preferenciaTransporte', titulo: 'Modalidade mais utilizada', valor: '—', detalhe: 'Sem dados disponíveis', icone: '✈️' },
+          { chave: 'distribuicaoGeografica', titulo: 'UF com maior volume', valor: '—', detalhe: 'Sem dados disponíveis', icone: '📍' }
       ],
       continentes: [], paises: [], ufs: [], sazonalidade: [], oportunidades: []
     };

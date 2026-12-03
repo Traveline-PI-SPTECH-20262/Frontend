@@ -9,7 +9,6 @@ import { Component, Input } from '@angular/core';
 export class KpiCard {
   @Input() titulo = '';
   @Input() valor = '';
-  @Input() variacao = '';
   @Input() icone = '';
-  @Input() detalhe = ''; 
+  @Input() detalhe = '';
 }

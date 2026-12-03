@@ -61,12 +61,12 @@
 
           <label class="kpi-item">
             <span>
-              <strong>Total de turistas</strong>
-              <small>Indicador geral de turistas.</small>
+              <strong>Evolução da demanda</strong>
+              <small>Crescimento ou redução do fluxo turístico.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.totalTuristas"
-              (change)="alterarKpi('totalTuristas', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.evolucaoDemanda"
+              (change)="alterarKpi('evolucaoDemanda', $event)">
           </label>
 
           <label class="kpi-item">
@@ -75,7 +75,7 @@
               <small>Quantidade de turistas por via aérea.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.viaAerea" (change)="alterarKpi('viaAerea', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.mercadosDestaque" (change)="alterarKpi('mercadosDestaque', $event)">
           </label>
 
           <label class="kpi-item">
@@ -84,8 +84,8 @@
               <small>Quantidade de turistas por via terrestre.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.viaTerrestre"
-              (change)="alterarKpi('viaTerrestre', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.participacaoMercados"
+              (change)="alterarKpi('participacaoMercados', $event)">
           </label>
 
           <label class="kpi-item">
@@ -94,8 +94,8 @@
               <small>Quantidade de turistas por via marítima.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.viaMaritima"
-              (change)="alterarKpi('viaMaritima', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.sazonalidadeTuristica"
+              (change)="alterarKpi('sazonalidadeTuristica', $event)">
           </label>
 
           <label class="kpi-item">
@@ -104,7 +104,7 @@
               <small>Quantidade de turistas por via fluvial.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.viaFluvial" (change)="alterarKpi('viaFluvial', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.preferenciaTransporte" (change)="alterarKpi('preferenciaTransporte', $event)">
           </label>
 
           <label class="kpi-item">
@@ -113,8 +113,8 @@
               <small>Paises que mais emitem turistas.</small>
             </span>
 
-            <input type="checkbox" [checked]="kpisSelecionados.paisesEmissores"
-              (change)="alterarKpi('paisesEmissores', $event)">
+            <input type="checkbox" [checked]="kpisSelecionados.distribuicaoGeografica"
+              (change)="alterarKpi('distribuicaoGeografica', $event)">
           </label>
 
 
