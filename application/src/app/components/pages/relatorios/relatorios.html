@@ -1,4 +1,3 @@
-
 <main>
     <app-header
         titulo="Relatórios"
@@ -8,15 +7,21 @@
     <section class="relatorios-conteiner">
 
         <div class="titulo-filtro">
-            <select [(ngModel)]="tagSelecionada">
-                <option value="">Todas as tags</option>
-                <option value="Oportunidade">Oportunidade</option>
-                <option value="Sazonalidade">Sazonalidade</option>
-                <option value="Erro">Erro</option>
+            <select [(ngModel)]="ordenacaoData">
+                <option value="mais-recente">Mais recente primeiro</option>
+                <option value="mais-antigo">Mais antigo primeiro</option>
             </select>
+
+            <button type="button" (click)="atualizarRelatorios()" [disabled]="carregando">
+                {{ carregando ? 'Atualizando...' : 'Gerar/Atualizar relatórios' }}
+            </button>
         </div>
 
-        @for(relatorioAtual of relatoriosFiltrados; track relatorioAtual.id) {
+        @if (erro) {
+            <p class="erro-mensagem">{{ erro }}</p>
+        }
+
+        @for(relatorioAtual of relatoriosFiltrados; track relatorioAtual.idrelatorio) {
 
             <div class="relatorio">
 
@@ -35,19 +40,25 @@
                         <span class="erro">
                             {{relatorioAtual.mensagem}}
                         </span>
+                    } @else {
+                        <span class="mensagem-padrao">
+                            {{relatorioAtual.mensagem}}
+                        </span>
                     }
                 </div>
 
                 <p>{{relatorioAtual.descricao}}</p>
 
                 <span class="origem">
-                    {{relatorioAtual.origem}}
+                    Relatório de {{ formatarData(relatorioAtual.dataCriacao) }}
                 </span>
 
             </div>
 
         } @empty {
-            <p>Nenhum relatório com essa tag.</p>
+            @if (!carregando) {
+                <p>Nenhum relatório disponível.</p>
+            }
         }
 
     </section>
