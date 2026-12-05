@@ -109,6 +109,7 @@ export class Register {
     this.agenciaEncontrada = false;
     this.buscaRealizada = false;
     this.codigoAtivacao = '';
+    this.cargos = [];
     this.cdr.detectChanges();
   }
 
