@@ -77,6 +77,66 @@
     box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
 }
 
+.botao-procurar-agencia {
+    width: 150px;
+    height: 36px;
+    margin: 6px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    color: #ffffff;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.botao-procurar-agencia:hover {
+    background: linear-gradient(135deg, #6d28d9, #7c3aed);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+}
+
+.agencia-encontrada {
+    display: flex;
+    font-size: 0.92rem;
+    color: #16a34a;
+    margin-bottom: 14px;
+    font-weight: bolder;
+}
+
+.agencia-nao-encontrada {
+    font-size: 0.92rem;
+    color: #dc2626;
+    margin-bottom: 14px;
+    font-weight: bolder;
+    
+}
+
+.agencia-encontrada button {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    height: 20px;
+    margin-left: 10px;
+
+    border: none;
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+    color: #ffffff;
+
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
 .ver-senha {
     display: flex;
     align-items: center;

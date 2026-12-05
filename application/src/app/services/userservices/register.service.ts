@@ -19,4 +19,9 @@ export class RegisterService {
     const headers = { 'Content-Type': 'application/json' };
     return this.http.post(this.endpoint, userData, { headers });
   }
+
+  procurarAgencia(agenciaData: any): Observable<any> {
+    const headers = { 'Content-Type': 'application/json' };
+    return this.http.post(`${API_URL}:3000/user/procurar-agencia`, agenciaData, { headers });
+  }
 }

@@ -1,34 +1,36 @@
-
-<app-modal-erro
-    [aberto]="modalErroAberto"
-    [mensagemErro]="mensagemErro"
-    (fecharErro)="fecharErro()">
+<app-modal-erro [aberto]="modalErroAberto" [mensagemErro]="mensagemErro" (fecharErro)="fecharErro()">
 </app-modal-erro>
 
 <div class="formulario-cadastro">
 
+    @if (!agenciaEncontrada) {
     <div class="campo-formulario">
         <label for="codigoAgencia">Código da agência</label>
 
-        <input
-            id="codigoAgencia"
-            type="text"
-            name="codigoAtivacao"
-            [(ngModel)]="codigoAtivacao"
-            placeholder="Ex.: TRV-A7K92"
-            required>
+        <input id="codigoAgencia" type="text" name="codigoAtivacao" [(ngModel)]="codigoAtivacao"
+            placeholder="Ex.: TRV-A7K92" required>
     </div>
+    <button type="button" class="botao-procurar-agencia" (click)="procurarAgencia()">Procurar Agência</button>
 
+
+    } @else {
+    <div class="agencia-encontrada">
+        <p class="agencia-encontrada">Sua agência: {{ nomeAgencia }}</p>
+    <button type="button" (click)="reiniciarBusca()">Alterar</button>
+    </div>
+}
+
+
+
+    @if (buscaRealizada && !agenciaEncontrada) {
+    <p class="agencia-nao-encontrada">Agência não encontrada. Verifique o código e tente novamente.</p>
+    }
+
+    @if (buscaRealizada && agenciaEncontrada) {
     <div class="campo-formulario">
         <label for="nomeFuncionario">Nome do funcionário</label>
 
-        <input
-            id="nomeFuncionario"
-            type="text"
-            name="nome"
-            [(ngModel)]="nome"
-            placeholder="Seu nome completo"
-            required>
+        <input id="nomeFuncionario" type="text" name="nome" [(ngModel)]="nome" placeholder="Seu nome completo" required>
     </div>
 
     <div class="campo-formulario">
@@ -37,7 +39,7 @@
         <select id="cargoFuncionario" name="idCargo" [(ngModel)]="idCargo" required>
             <option [ngValue]="null" disabled>Selecione seu cargo</option>
             @for (cargo of cargos; track cargo.idCargo) {
-                <option [ngValue]="cargo.idCargo">{{ cargo.cargo }}</option>
+            <option [ngValue]="cargo.idCargo">{{ cargo.cargo }}</option>
             }
         </select>
     </div>
@@ -45,25 +47,15 @@
     <div class="campo-formulario">
         <label for="emailCadastro">E-mail corporativo</label>
 
-        <input
-            id="emailCadastro"
-            type="email"
-            name="email"
-            [(ngModel)]="email"
-            placeholder="nome@suaagencia.com.br"
+        <input id="emailCadastro" type="email" name="email" [(ngModel)]="email" placeholder="nome@suaagencia.com.br"
             required>
     </div>
 
     <div class="campo-formulario">
         <label for="senhaCadastro">Senha</label>
 
-        <input
-            id="senhaCadastro"
-            [type]="verSenha ? 'text' : 'password'"
-            name="senha"
-            [(ngModel)]="senha"
-            placeholder="Crie uma senha forte"
-            required>
+        <input id="senhaCadastro" [type]="verSenha ? 'text' : 'password'" name="senha" [(ngModel)]="senha"
+            placeholder="Crie uma senha forte" required>
     </div>
 
     <label class="ver-senha">
@@ -71,11 +63,9 @@
         <span>Ver senha</span>
     </label>
 
-    <button
-        type="button"
-        class="botao-cadastro"
-        (click)="register()">
+    <button type="button" class="botao-cadastro" (click)="register()">
         Criar conta
     </button>
+    }
 
 </div>
