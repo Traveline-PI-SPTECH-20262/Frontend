@@ -3,9 +3,11 @@ import { Component, OnInit, ChangeDetectorRef, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Header } from '../../header/header';
 import { PainelService } from '../../../services/painelservice/painel.service';
+import { PerfilService } from '../../../services/perfilservice/perfil.service';
 import { UsuarioModel } from '../../../models/usuario.model';
 import { AuthService } from '../../../services/userservices/auth.service';
 import { Modal } from '../../modal/modal';
+
 
 import {
   ModalEditarPerfil,
@@ -123,7 +125,8 @@ export class Painel implements OnInit {
   constructor(
     private painelService: PainelService,
     private authService: AuthService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private perfilService: PerfilService
   ) {
     this.carregarfuncionairos();
     this.carregarCargos();
@@ -319,6 +322,7 @@ export class Painel implements OnInit {
         );
 
         this.cdr.detectChanges();
+        this.perfilService.notificarAtualizacaoNaNavbar();
       },
       error: (erro) => {
         this.salvando = false;
