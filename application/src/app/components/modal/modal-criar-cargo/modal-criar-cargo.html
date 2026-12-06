@@ -1,0 +1,104 @@
+
+
+    <app-modal
+        [aberto]="aberto"
+        titulo="Criar Cargo"
+        descricao="Preencha os dados para criar um novo cargo."
+        (fechar)="cancelarCriacao()"
+    >
+        <form (ngSubmit)="salvarCriacao()">
+    
+                <input type="text" id="cargo" name="cargo" class="formularioNome" [(ngModel)]="formulario.cargo"  />
+                <p></p>
+    
+                <div class="campo">
+                    <label for="permissao-visao-geral">Visão Geral</label>
+                    <input
+                        #visaoGeral
+                        type="checkbox"
+                        id="permissao-visao-geral"
+                        name="permissao-visao-geral"
+                        [checked]="formulario.telas.includes('Visão Geral')"
+                        (change)="alternarTela('Visão Geral', visaoGeral.checked)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-painel-controle">Painel de Controle</label>
+                    <input
+                        #painelControle
+                        type="checkbox"
+                        id="permissao-painel-controle"
+                        name="permissao-painel-controle"
+                        [checked]="formulario.telas.includes('Painel de Controle')"
+                        (change)="alternarTela('Painel de Controle', painelControle.checked)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-recomendacoes">Recomendações</label>
+                    <input
+                        #recomendacoes
+                        type="checkbox"
+                        id="permissao-recomendacoes"
+                        name="permissao-recomendacoes"
+                        [checked]="formulario.telas.includes('Recomendações')"
+                        (change)="alternarTela('Recomendações', recomendacoes.checked)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-relatorios">Relatiórios</label>
+                    <input
+                        #relatorios
+                        type="checkbox"
+                        id="permissao-relatorios"
+                        name="permissao-relatorios"
+                        [checked]="formulario.telas.includes('Relatórios')"
+                        (change)="alternarTela('Relatórios', relatorios.checked)"
+                    />
+                </div>
+                <div class="campo">
+                    <label for="permissao-upload-arquivos">Upload de Arquivos</label>
+                    <input
+                        #uploadArquivos
+                        type="checkbox"
+                        id="permissao-upload-arquivos"
+                        name="permissao-upload-arquivos"
+                        [checked]="formulario.telas.includes('Upload de Arquivos')"
+                        (change)="alternarTela('Upload de Arquivos', uploadArquivos.checked)"
+                    />
+                </div>
+    
+    
+                
+    
+          
+    
+            @if (mensagemCriacao) {
+                <div class="mensagem-formulario">
+                    {{ mensagemCriacao }}
+                </div>
+            }
+    
+            <div class="acoes-modal">
+                <button
+                    type="button"
+                    class="botao-secundario"
+                    (click)="cancelarCriacao()"
+                >
+                    Cancelar
+                </button>
+    
+                <button
+                    type="submit"
+                    class="botao-principal"
+                    [disabled]="salvando"
+                >
+                    {{ salvando ? 'Criando...' : 'Criar' }}
+                </button>
+            </div>
+    
+        </form>
+    </app-modal>
+

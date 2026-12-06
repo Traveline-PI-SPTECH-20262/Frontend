@@ -1,19 +1,11 @@
-
 <main>
-    <app-header
-        titulo="Painel"
-        descricao="Veja todos os seus funcionários aqui!"
-    ></app-header>
+    <app-header titulo="Painel" descricao="Veja todos os seus funcionários aqui!"></app-header>
 
     <section class="painel">
 
         <div class="filtros">
 
-            <input
-                type="text"
-                placeholder="Pesquise o funcionário:"
-                [(ngModel)]="busca"
-            />
+            <input type="text" placeholder="Pesquise o funcionário:" [(ngModel)]="busca" />
 
             <select [(ngModel)]="cargoFiltro">
                 <option value="">Filtre por cargo:</option>
@@ -31,19 +23,101 @@
 
             @for (funcionario of funcionariosFiltrados; track funcionario.idusuario) {
 
+            @if (funcionario.idusuario != idUsuario) {
+            <div class="func">
+
+                <div class="avatar">
+                    {{ funcionario?.nome?.charAt(0)?.toUpperCase() || 'U' }}
+                </div>
+
+                <div class="inf-funcionario">
+
+                    <h2>{{ funcionario.nome }}</h2>
+
+                    <p>{{ funcionario.cargo }}</p>
+
+                    <span>{{ funcionario.email }}</span>
+
+                    <div class="acoes">
+
+                        <div class="acoes-alinhador">
+
+                            <h5>Ações:</h5>
+
+                            <span class="acoes-buttons">
+
+                                <button id="edit" title="Editar" (click)="abrirEdicao(funcionario, 'funcionario')">
+                                    ✎
+                                </button>
+
+                                <button id="delete" title="Excluir" (click)="abrirExclusao(funcionario)">
+                                    🗑️
+                                </button>
+
+                                <button id="view" title="Visualizar"
+                                    (click)="abrirVisualizacao(funcionario, 'funcionario')">
+                                    👁️
+                                </button>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            }
+
+            } @empty {
+
+            <p>Nenhum funcionário encontrado com esses filtros.</p>
+
+            }
+
+        </section>
+
+
+    </section>
+    <section class="painel">
+        <div class="campo-gerenciar-cargos">
+
+            <div class="gerenciar-header">
+                <div class="gerenciar-info">
+                    <h2>Gerenciar Cargos</h2>
+                    <p>Visualize os cargos disponíveis na sua agência.</p>
+                </div>
+
+                <div class="gerenciar-acoes">
+                    <button class="btn-padrao btn-adicionar" (click)="abrirCriarCargo()">
+                        +
+                    </button>
+
+                    <button class="btn-padrao" (click)="abrirGerenciarCargos()">
+                        @if (gerenciarCargosAberto) {
+                        <i class="ph-duotone ph-caret-down"></i>
+                        } @else {
+                        <i class="ph-duotone ph-caret-up"></i>
+                        }
+                    </button>
+                </div>
+            </div>
+
+            @if (gerenciarCargosAberto) {
+            <div class="campo">
+                <label for="cargosAgenciaAdm">Cargos disponíveis</label>
+
+
+
+                @for(cargo of cargos; track cargo.idCargo) {
                 <div class="func">
 
-                    <div class="avatar">
-                        {{ funcionario?.nome?.charAt(0)?.toUpperCase() || 'U' }}
-                    </div>
+
 
                     <div class="inf-funcionario">
 
-                        <h2>{{ funcionario.nome }}</h2>
-
-                        <p>{{ funcionario.cargo }}</p>
-
-                        <span>{{ funcionario.email }}</span>
+                        <h2>{{ cargo.cargo }}</h2>
 
                         <div class="acoes">
 
@@ -53,27 +127,15 @@
 
                                 <span class="acoes-buttons">
 
-                                    <button
-                                        id="edit"
-                                        title="Editar"
-                                        (click)="abrirEdicao(funcionario)"
-                                    >
+                                    <button id="edit" title="Editar" (click)="abrirEdicao(cargo, 'cargo')">
                                         ✎
                                     </button>
 
-                                    <button
-                                        id="delete"
-                                        title="Excluir"
-                                        (click)="abrirExclusao(funcionario)"
-                                    >
+                                    <button id="delete" title="Excluir" (click)="abrirExclusaoCargo(cargo)">
                                         🗑️
                                     </button>
 
-                                    <button
-                                        id="view"
-                                        title="Visualizar"
-                                        (click)="abrirVisualizacao(funcionario)"
-                                    >
+                                    <button id="view" title="Visualizar" (click)="abrirVisualizacao(cargo, 'cargo')">
                                         👁️
                                     </button>
 
@@ -87,34 +149,41 @@
 
                 </div>
 
-            } @empty {
+                }
 
-                <p>Nenhum funcionário encontrado com esses filtros.</p>
+
+
+            </div>
+            }
+
+            @if (formularioCargo) {
 
             }
 
-        </section>
-
+        </div>
     </section>
 
-    <app-modal-editar-perfil
-        [aberto]="editando"
-        [formulario]="formulario"
-        [salvando]="salvando"
-        [mensagemEdicao]="mensagemEdicao"
-        (cancelar)="cancelarEdicao()"
-        (salvar)="salvarEdicao($event)"
-    >
+    <app-modal-erro [aberto]="modalSucessoAberto" [mensagemErro]="mensagemSucesso" tipo="sucesso"
+        (fecharErro)="fecharModalSucesso()">
+    </app-modal-erro>
+
+    <app-modal-editar-perfil [aberto]="editando" [formulario]="formulario" [cargos]="cargos" [salvando]="salvando"
+        [mensagemEdicao]="mensagemEdicao" (cancelar)="cancelarEdicao()" (salvar)="salvarEdicao($event)">
     </app-modal-editar-perfil>
+
+    <app-modal-editar-cargo [aberto]="editandoCargo()" [formulario]="formularioCargo" [salvando]="salvando"
+        [mensagemEdicao]="mensagemEdicao" (cancelar)="cancelarEdicao()" (salvar)="salvarEdicaoCargo($event)">
+    </app-modal-editar-cargo>
+
+    <app-modal-criar-cargo [aberto]="criandoCargo" [formulario]="formularioCargo" [salvando]="salvando"
+        [mensagemCriacao]="mensagemCriacao" (cancelar)="cancelarCriacao()" (salvar)="salvarCriacao($event)">
+    </app-modal-criar-cargo>
 
     <!-- MODAL DE VISUALIZAÇÃO -->
 
-    <app-modal
-        [aberto]="visualizando"
-        titulo="Informações do funcionário"
-        descricao="Visualize os dados do funcionário."
-        (fechar)="fecharVisualizacao()"
-    >
+    @if (tipoVisualizacao === 'funcionario') {
+    <app-modal [aberto]="visualizando" titulo="Informações do funcionário"
+        descricao="Visualize os dados do funcionário." (fechar)="fecharVisualizacao()">
 
         <div class="informacoes-funcionario">
 
@@ -149,15 +218,50 @@
         </div>
 
     </app-modal>
+    } @else if (tipoVisualizacao === 'cargo') {
+    <app-modal [aberto]="visualizando" titulo="Informações do cargo" descricao="Visualize os dados do cargo."
+        (fechar)="fecharVisualizacao()">
+
+        <div class="informacoes-funcionario">
+
+            <!-- <p>
+                <strong>ID do Cargo:</strong>
+                {{ cargoSelecionado.idCargo }}
+            </p> -->
+
+            <p>
+                <strong>Nome do Cargo:</strong>
+                {{ cargoSelecionado.cargo }}
+            </p>
+
+            <p>
+                <strong>Criado em:</strong>
+                {{ formatarData(cargoSelecionado.criado_em) }}
+            </p>
+
+            <p>
+                <strong>Permissões:</strong>
+                {{ cargoSelecionado.telas.join(', ') }}
+            </p>
+
+
+            <div class="botoes-modal">
+
+                <button (click)="fecharVisualizacao()">
+                    Fechar
+                </button>
+
+            </div>
+
+        </div>
+
+    </app-modal>
+    }
 
     <!-- MODAL DE EXCLUSÃO -->
 
-    <app-modal
-        [aberto]="excluindo"
-        titulo="Excluir funcionário"
-        descricao="Confirme a exclusão do funcionário."
-        (fechar)="cancelarExclusao()"
-    >
+    <app-modal [aberto]="excluindo" titulo="Excluir funcionário" descricao="Confirme a exclusão do funcionário."
+        (fechar)="cancelarExclusao()">
 
         <div class="exclusao-funcionario">
 
@@ -174,10 +278,7 @@
                     Cancelar
                 </button>
 
-                <button
-                    class="botao-excluir"
-                    (click)="confirmarExclusao()"
-                >
+                <button class="botao-excluir" (click)="confirmarExclusao()">
                     Excluir funcionário
                 </button>
 
@@ -186,5 +287,34 @@
         </div>
 
     </app-modal>
+    <app-modal [aberto]="excluindoCargo" titulo="Excluir cargo" descricao="Confirme a exclusão do cargo."
+        (fechar)="cancelarExclusao()">
+
+        <div class="exclusao-funcionario">
+
+            <p>
+                Tem certeza que deseja excluir
+                <strong>{{ cargoSelecionado.cargo }}</strong>?
+            </p>
+
+            <p>Essa ação não poderá ser desfeita.</p>
+
+            <div class="botoes-modal">
+
+                <button (click)="cancelarExclusao()">
+                    Cancelar
+                </button>
+
+                <button class="botao-excluir" (click)="confirmarExclusaoCargo()">
+                    Excluir cargo
+                </button>
+
+            </div>
+
+        </div>
+
+    </app-modal>
+
+
 
 </main>

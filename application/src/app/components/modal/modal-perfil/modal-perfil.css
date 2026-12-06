@@ -17,7 +17,8 @@ form {
     font-weight: 600;
 }
 
-.campo input {
+.campo input,
+.campo select {
     color: var(--text-primary);
     width: 100%;
     padding: 13px 14px;
@@ -30,7 +31,8 @@ form {
     transition: all 0.2s ease;
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
     border-color: #7c3aed;
     box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }

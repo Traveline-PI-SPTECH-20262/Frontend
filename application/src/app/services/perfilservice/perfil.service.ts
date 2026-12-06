@@ -34,4 +34,6 @@ import API_URL from '../../config';
     salvarPreferencias(idusuario: number, temaClaro: boolean, kpis: KpiVisibilidade) {
         return this.http.post(`${this.endpoint}/preferencias/${idusuario}`, { temaClaro, ...kpis });
     }
+
+    
 }

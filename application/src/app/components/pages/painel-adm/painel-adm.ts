@@ -29,6 +29,8 @@ export class PainelAdm implements OnInit {
   idUsuario = 0;
   mensagemAgencia = '';
   mensagemUsuario = '';
+  gerenciarCargosAberto = false;
+  cargos: string[] = [];
 
   agencias = [
     {
@@ -70,7 +72,8 @@ export class PainelAdm implements OnInit {
   erroExclusao = '';
   excluindo = false;
 
-  formularioAgencia = { ...this.agencias[0] };
+  formularioAgencia = { ...this.agencias[0]};
+  formularioCargo = {cargo: ''};
   formularioUsuario = { nome: '', email: '', cargo: '' };
 
   // NOVO
@@ -224,7 +227,7 @@ export class PainelAdm implements OnInit {
   carregarAgencias() {
     this.agenciaService.listarAgencias().subscribe({
       next: (dados) => {
-        this.agencias = dados;
+        this.agencias = dados.agencias;
 
         if (this.agencias.length > 0) {
           this.idAgencia = this.agencias[0].idAgencia;
@@ -297,4 +300,13 @@ export class PainelAdm implements OnInit {
       }
     });
   }
+
+  abrirGerenciarCargos() {
+    if (this.gerenciarCargosAberto == true) {
+      this.gerenciarCargosAberto = false;
+    } else {
+      this.gerenciarCargosAberto = true;    
+    }
+  }
+
 }

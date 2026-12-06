@@ -1,67 +1,38 @@
-
-<app-modal
-    [aberto]="aberto"
-    titulo="Editar informações"
-    descricao="Atualize os dados do seu perfil."
-    (fechar)="cancelarEdicao()"
->
-    <form (ngSubmit)="salvarEdicao()">
-
+<app-modal [aberto]="aberto" titulo="Editar usuário"
+    descricao="Atualize os dados do usuário da agência selecionada." (fechar)="cancelarEdicao()">
+    <form #usuarioForm="ngForm" (ngSubmit)="salvarEdicao()">
         <div class="campo">
-            <label for="nome">Nome</label>
-            <input
-                type="text"
-                id="nome"
-                name="nome"
-                [(ngModel)]="formulario.nome"
-                required
-            />
+            <label for="nomeUsuarioAdm">Nome</label>
+            <input id="nomeUsuarioAdm" name="nomeUsuario" [(ngModel)]="formulario.nome" maxlength="100"
+                required />
         </div>
-
         <div class="campo">
-            <label for="cargo">Cargo</label>
-            <input
-                type="text"
-                id="cargo"
-                name="cargo"
-                [(ngModel)]="formulario.cargo"
-            />
+            <label for="emailUsuarioAdm">E-mail</label>
+            <input id="emailUsuarioAdm" name="emailUsuario" type="email" email [(ngModel)]="formulario.email"
+                maxlength="100" required />
         </div>
-
         <div class="campo">
-            <label for="email">E-mail</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                [(ngModel)]="formulario.email"
-                required
-            />
+            <label for="cargoUsuarioAdm">Cargo</label>
+            <!-- ALTERADO: só Gerente e Analista -->
+            <select id="cargoUsuarioAdm" name="cargoUsuario" [(ngModel)]="formulario.cargo" required>
+                @for(cargo of cargos; track cargo.idCargo){
+            <option [value]="cargo.cargo">{{cargo.cargo}}</option>
+                }
+            </select>
         </div>
-
         @if (mensagemEdicao) {
             <div class="mensagem-formulario">
                 {{ mensagemEdicao }}
             </div>
         }
-
-        <div class="acoes-modal">
-            <button
-                type="button"
-                class="botao-secundario"
-                (click)="cancelarEdicao()"
-            >
-                Cancelar
-            </button>
-
-            <button
-                type="submit"
-                class="botao-principal"
-                [disabled]="salvando"
-            >
+        <div class="acoes">
+            <button type="button" class="botao-secundario" (click)="cancelarEdicao()">Cancelar</button>
+            <!-- ALTERADO: desabilita enquanto salva -->
+            <button type="submit" class="botao-principal" [disabled]="usuarioForm.invalid || salvando">
                 {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
             </button>
         </div>
-
     </form>
 </app-modal>
+
+

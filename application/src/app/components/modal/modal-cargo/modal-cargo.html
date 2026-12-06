@@ -1,0 +1,99 @@
+
+
+    <app-modal
+        [aberto]="aberto"
+        titulo="Editar permissoes"
+        descricao="Atualize as permissoes do cargo."
+        (fechar)="cancelarEdicao()"
+    >
+        <form (ngSubmit)="salvarEdicao()">
+    
+                <input type="text" id="cargo" name="cargo" class="formularioNome" [(ngModel)]="formulario.cargo"  />
+                <p></p>
+    
+                <div class="campo">
+                    <label for="permissao-visao-geral">Visão Geral</label>
+                    <input
+                        type="checkbox"
+                        id="permissao-visao-geral"
+                        name="permissao-visao-geral"
+                        [ngModel]="formulario.telas.includes('Visão Geral')"
+                        (ngModelChange)="alternarTela('Visão Geral', $event)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-painel-controle">Painel de Controle</label>
+                    <input
+                        type="checkbox"
+                        id="permissao-painel-controle"
+                        name="permissao-painel-controle"
+                        [ngModel]="formulario.telas.includes('Painel de Controle')"
+                        (ngModelChange)="alternarTela('Painel de Controle', $event)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-recomendacoes">Recomendações</label>
+                    <input
+                        type="checkbox"
+                        id="permissao-recomendacoes"
+                        name="permissao-recomendacoes"
+                        [ngModel]="formulario.telas.includes('Recomendações')"
+                        (ngModelChange)="alternarTela('Recomendações', $event)"
+                    />
+                </div>
+    
+                <div class="campo">
+                    <label for="permissao-relatorios">Relatiórios</label>
+                    <input
+                        type="checkbox"
+                        id="permissao-relatorios"
+                        name="permissao-relatorios"
+                        [ngModel]="formulario.telas.includes('Relatórios')"
+                        (ngModelChange)="alternarTela('Relatórios', $event)"
+                    />
+                </div>
+                <div class="campo">
+                    <label for="permissao-upload-arquivos">Upload de Arquivos</label>
+                    <input
+                        type="checkbox"
+                        id="permissao-upload-arquivos"
+                        name="permissao-upload-arquivos"
+                        [ngModel]="formulario.telas.includes('Upload de Arquivos')"
+                        (ngModelChange)="alternarTela('Upload de Arquivos', $event)"
+                    />
+                </div>
+    
+    
+                
+    
+          
+    
+            @if (mensagemEdicao) {
+                <div class="mensagem-formulario">
+                    {{ mensagemEdicao }}
+                </div>
+            }
+    
+            <div class="acoes-modal">
+                <button
+                    type="button"
+                    class="botao-secundario"
+                    (click)="cancelarEdicao()"
+                >
+                    Cancelar
+                </button>
+    
+                <button
+                    type="submit"
+                    class="botao-principal"
+                    [disabled]="salvando"
+                >
+                    {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+                </button>
+            </div>
+    
+        </form>
+    </app-modal>
+

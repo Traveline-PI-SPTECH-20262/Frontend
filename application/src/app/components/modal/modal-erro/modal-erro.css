@@ -16,6 +16,10 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
+.card_sucesso {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
 .card_erro span {
     font-size: 14px;
     font-weight: 600;

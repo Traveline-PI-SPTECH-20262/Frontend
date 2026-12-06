@@ -27,12 +27,14 @@ export class ModalEditarPerfil {
   @Input() aberto = false;
   @Input() salvando = false;
   @Input() mensagemEdicao = '';
+  @Input() cargos: { idCargo: number; cargo: string }[] = [];
 
   @Input() formulario: FormularioPerfil = {
     nome: '',
     cargo: '',
     email: ''
   };
+
 
   @Output() cancelar = new EventEmitter<void>();
   @Output() salvar = new EventEmitter<FormularioPerfil>();
@@ -41,11 +43,8 @@ export class ModalEditarPerfil {
     this.cancelar.emit();
   }
 
-  salvarEdicao(): void {
-    if (this.salvando) {
-      return;
-    }
-
-    this.salvar.emit({ ...this.formulario });
+  salvarEdicao() {
+    this.salvar.emit(this.formulario);
+    
   }
 }

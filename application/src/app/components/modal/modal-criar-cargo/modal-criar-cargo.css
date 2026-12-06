@@ -1,0 +1,115 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formularioNome{
+    margin: 0 0 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.campo {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-card);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.campo:hover {
+    border-color: #7c3aed;
+    background-color: var(--bg-secondary);
+}
+
+.campo label {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.campo input[type='checkbox'] {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #6d28d9;
+    cursor: pointer;
+}
+
+.mensagem-formulario {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: rgba(180, 35, 24, 0.08);
+    color: #b42318;
+    font-size: 13px;
+}
+
+.acoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.botao-principal,
+.botao-secundario {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.botao-principal {
+    border: none;
+    background: linear-gradient(110deg, #6d28d9, #5422cf);
+    color: #fff;
+}
+
+.botao-principal:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(84, 34, 207, 0.22);
+}
+
+.botao-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.botao-secundario {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.botao-secundario:hover {
+    background-color: var(--bg-secondary);
+}
+
+@media (max-width: 480px) {
+    .acoes-modal {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-modal button {
+        width: 100%;
+    }
+}
