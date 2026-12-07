@@ -24,6 +24,9 @@ export class CustomComponent implements OnChanges {
     sazonalidadeTuristica: true, preferenciaTransporte: true, distribuicaoGeografica: true
   };
 
+  notificacoesAtivas: boolean = true;  
+  frequenciaNotificacao: string = 'diaria';
+
   constructor(
     public configuracoes: ConfiguracoesService,
     private authService: AuthService,
@@ -67,6 +70,27 @@ export class CustomComponent implements OnChanges {
         this.cdr.detectChanges();
       }
     });
+
+this.temaSelecionado = this.configuracoes.tema;
+
+this.kpisSelecionados = {
+    ...this.configuracoes.kpis
+};
+
+const dados = localStorage.getItem('preferencias');
+
+if (dados) {
+    const resposta = JSON.parse(dados);
+    const preferencias = resposta.preferencias;
+
+    if (preferencias) {
+        this.notificacoesAtivas =
+            Boolean(preferencias.notificacoesAtivas);
+
+        this.frequenciaNotificacao =
+            preferencias.frequencia || 'diaria';
+    }
+}
   }
 
   selecionarTema(tema: Tema) { this.temaSelecionado = tema; }
@@ -105,7 +129,55 @@ export class CustomComponent implements OnChanges {
         this.cdr.detectChanges();
       }
     });
+
+    this.perfilService.salvarNotificacoes(
+    usuario.id,
+    this.notificacoesAtivas,
+    this.frequenciaNotificacao
+).subscribe({
+    next: () => {
+        this.configuracoes.salvarPreferencias(
+            this.temaSelecionado,
+            this.kpisSelecionados
+        );
+
+        localStorage.setItem(
+            'preferencias',
+            JSON.stringify({
+                preferencias: {
+                    notificacoesAtivas: this.notificacoesAtivas,
+                    frequencia: this.frequenciaNotificacao
+                }
+            })
+        );
+
+        this.salvando = false;
+
+        this.fechar.emit();
+    },
+
+    error: (erro) => {
+        console.error('Erro ao salvar notificações:', erro);
+
+        this.erroNotificacao =
+            'Não foi possível salvar as configurações.';
+
+        this.salvando = false;
+    }
+});
   }
+
+  alterarNotificacoes(event: Event) {
+    const checkbox = event.target as HTMLInputElement;
+    this.notificacoesAtivas = checkbox.checked;
+}
+
+alterarFrequencia(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.frequenciaNotificacao = select.value;
+}
 
   cancelar() { this.fechar.emit(); }
 }
+
+
