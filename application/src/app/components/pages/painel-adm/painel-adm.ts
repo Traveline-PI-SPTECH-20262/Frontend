@@ -66,7 +66,8 @@ export class PainelAdm implements OnInit {
   usuarios: Usuario[] = []; // ALTERADO (antes era o array com dados fixos)
 
   // NOVO
-  cargosPermitidos = ['Gerente', 'Analista'];
+  cargosPermitidos: string[] = [];
+  carregandoCargos = false;
   erroEdicao = '';
   salvando = false;
   usuarioExcluir: Usuario | null = null;
@@ -146,6 +147,26 @@ export class PainelAdm implements OnInit {
     this.selecionarAgencia();
   }
 
+  carregarCargos() {
+    const agenciaConsultada = this.idAgencia;
+    this.cargosPermitidos = [];
+    this.carregandoCargos = true;
+    this.agenciaService.listarCargos(agenciaConsultada).subscribe({
+      next: (cargos) => {
+        if (agenciaConsultada !== this.idAgencia) return;
+        this.cargosPermitidos = cargos.map(cargo => cargo.cargo);
+        this.carregandoCargos = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        if (agenciaConsultada !== this.idAgencia) return;
+        this.carregandoCargos = false;
+        this.erroEdicao = 'Não foi possível carregar os cargos da agência.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   editarUsuario(idusuario: number) {
     for (const usuario of this.usuarios) {
       if (usuario.idusuario === idusuario && usuario.idAgencia === this.idAgencia) {
@@ -158,13 +179,14 @@ export class PainelAdm implements OnInit {
         this.mensagemUsuario = '';
         this.erroEdicao = ''; // NOVO
         this.editandoUsuario = true;
+        this.carregarCargos();
       }
     }
   }
 
   // ALTERADO (antes estava vazio e só fechava o modal)
   salvarUsuario() {
-    if (this.salvando) return;
+    if (this.salvando || this.carregandoCargos) return;
     this.salvando = true;
     this.erroEdicao = '';
 

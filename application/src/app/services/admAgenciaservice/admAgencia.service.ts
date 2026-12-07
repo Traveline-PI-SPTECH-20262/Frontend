@@ -15,6 +15,10 @@ export class AgenciaService {
     return this.http.get(`${API_URL}:3000/agencia`);
   }
 
+  listarCargos(id: number): Observable<{ idCargo: number; cargo: string }[]> {
+    return this.http.get<{ idCargo: number; cargo: string }[]>(`${API_URL}:3000/agencia/${id}/cargos`);
+  }
+
   buscarAgencia(id: number): Observable<any> {
     return this.http.get(`${API_URL}:3000/agencia/${id}`);
   }
