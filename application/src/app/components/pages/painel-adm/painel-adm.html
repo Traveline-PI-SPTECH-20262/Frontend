@@ -144,7 +144,6 @@
         </div>
         <div class="campo">
             <label for="cargoUsuarioAdm">Cargo</label>
-            <!-- ALTERADO: só Gerente e Analista -->
             <select id="cargoUsuarioAdm" name="cargoUsuario" [(ngModel)]="formularioUsuario.cargo" required>
                 @for(cargo of cargosPermitidos; track cargo){
                 <option [value]="cargo">{{cargo}}</option>
@@ -158,7 +157,7 @@
         <div class="acoes">
             <button type="button" class="botao-secundario" (click)="cancelarEdicaoUsuario()">Cancelar</button>
             <!-- ALTERADO: desabilita enquanto salva -->
-            <button type="submit" class="botao-principal" [disabled]="usuarioForm.invalid || salvando">
+            <button type="submit" class="botao-principal" [disabled]="usuarioForm.invalid || salvando || carregandoCargos">
                 {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
             </button>
         </div>
