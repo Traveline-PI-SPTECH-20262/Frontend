@@ -60,6 +60,7 @@ export class CustomComponent implements OnChanges {
           preferenciaTransporte: Boolean(dados.preferenciaTransporte),
           distribuicaoGeografica: Boolean(dados.distribuicaoGeografica)
         };
+        this.notificacoesAtivas = Boolean(dados.receberEmail);
         this.carregando = false;
         this.cdr.detectChanges();
       },
@@ -132,8 +133,7 @@ if (dados) {
 
     this.perfilService.salvarNotificacoes(
     usuario.id,
-    this.notificacoesAtivas,
-    this.frequenciaNotificacao
+    this.notificacoesAtivas
 ).subscribe({
     next: () => {
         this.configuracoes.salvarPreferencias(
@@ -170,6 +170,8 @@ if (dados) {
   alterarNotificacoes(event: Event) {
     const checkbox = event.target as HTMLInputElement;
     this.notificacoesAtivas = checkbox.checked;
+
+    
 }
 
 alterarFrequencia(event: Event) {

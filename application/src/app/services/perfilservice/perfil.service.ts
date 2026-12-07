@@ -48,15 +48,10 @@ export class PerfilService {
 
     salvarNotificacoes(
         idusuario: number,
-        notificacoesAtivas: boolean,
-        frequencia: string
+        notificacoesAtivas: boolean
     ) {
         return this.http.post(
-            `${this.endpoint}/notificacoes/${idusuario}`,
-            {
-                notificacoesAtivas,
-                frequencia
-            }
+            `${this.endpoint}/notificacoes/${idusuario}/${notificacoesAtivas}`, {}
         );
     }
 
