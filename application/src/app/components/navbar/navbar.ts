@@ -26,7 +26,7 @@ export class Navbar {
   }
   token: UsuarioModel | null = AuthService.prototype.getToken();
   tipoUsuario: string | null = this.token?.cargo || null;
-  idCargo: string | null = localStorage.getItem('token')?.substring(119, 120) || null;
+  idCargo: string | null = JSON.parse(localStorage.getItem('token') || '{}').usuario?.idCargo?.toString() ?? null;
   listaPermissoes: string[] = [];
 
   Logout(): void {
@@ -42,16 +42,14 @@ export class Navbar {
 
     this.perfilService.getPermissoes(this.idCargo).subscribe({
       next: (permissoes) => {
-        if (permissoes[0].telas === null) {
-          console.warn('Nenhuma permissão encontrada para o cargo:', this.idCargo);
-        }
+      const telas = permissoes?.[0]?.telas;
 
-        const telas = permissoes[0].telas;
-        this.listaPermissoes = telas.split(', ');
-        this.cdr.detectChanges();
-        
-        console.log('Permissões do usuáriAAAAAAAAAAo:', this.listaPermissoes);
-      },
+      this.listaPermissoes = telas
+        ? telas.split(', ').filter(Boolean)
+        : [];
+
+      this.cdr.detectChanges();
+    },
       error: (error) => {
         console.error('Erro ao carregar permissões:', error);
       }
