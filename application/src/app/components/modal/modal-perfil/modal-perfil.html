@@ -1,5 +1,5 @@
-<app-modal [aberto]="aberto" titulo="Editar usuário"
-    descricao="Atualize os dados do usuário da agência selecionada." (fechar)="cancelarEdicao()">
+<app-modal [aberto]="aberto" [titulo]="editarCargo ? 'Editar usuário' : 'Editar perfil'"
+    [descricao]="editarCargo ? 'Atualize os dados do usuário da agência selecionada.' : 'Atualize suas informações pessoais.'" (fechar)="cancelarEdicao()">
     <form #usuarioForm="ngForm" (ngSubmit)="salvarEdicao()">
         <div class="campo">
             <label for="nomeUsuarioAdm">Nome</label>
@@ -13,12 +13,15 @@
         </div>
         <div class="campo">
             <label for="cargoUsuarioAdm">Cargo</label>
-            <!-- ALTERADO: só Gerente e Analista -->
-            <select id="cargoUsuarioAdm" name="cargoUsuario" [(ngModel)]="formulario.cargo" required>
-                @for(cargo of cargos; track cargo.idCargo){
-            <option [value]="cargo.cargo">{{cargo.cargo}}</option>
-                }
-            </select>
+            @if (editarCargo) {
+                <select id="cargoUsuarioAdm" name="cargoUsuario" [(ngModel)]="formulario.cargo" required>
+                    @for (cargo of cargos; track cargo.idCargo) {
+                        <option [value]="cargo.cargo">{{ cargo.cargo }}</option>
+                    }
+                </select>
+            } @else {
+                <input id="cargoUsuarioAdm" [value]="formulario.cargo" readonly />
+            }
         </div>
         @if (mensagemEdicao) {
             <div class="mensagem-formulario">

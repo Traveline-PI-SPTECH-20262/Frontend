@@ -26,6 +26,7 @@ export class ModalEditarPerfil {
 
   @Input() aberto = false;
   @Input() salvando = false;
+  @Input() editarCargo = true;
   @Input() mensagemEdicao = '';
   @Input() cargos: { idCargo: number; cargo: string }[] = [];
 
