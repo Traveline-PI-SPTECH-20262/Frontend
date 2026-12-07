@@ -98,7 +98,7 @@ export class Painel implements OnInit {
   mensagemSucesso = '';
   modalSucessoAberto = false;
   tipoVisualizacao = '';
-  idUsuario = localStorage.getItem('preferencias')?.substring(29, 30) || 0;
+  idUsuario = 0;
   
   criandoCargo = false;
   editandoCargo = signal(false);
@@ -128,6 +128,7 @@ export class Painel implements OnInit {
     private cdr: ChangeDetectorRef,
     private perfilService: PerfilService
   ) {
+    this.idUsuario = this.authService.getToken()?.id || 0;
     this.carregarfuncionairos();
     this.carregarCargos();
   }
