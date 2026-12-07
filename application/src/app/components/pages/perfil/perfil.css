@@ -85,8 +85,8 @@ main {
 
 .botao-principal {
     padding: 12px 20px;
-    border: none;
     border-radius: 10px;
+    border: 1px solid var(--accent-color);
     background: linear-gradient(110deg, #6d28d9, #5422cf);
     color: white;
     font-size: 0.875rem;
@@ -96,7 +96,8 @@ main {
 }
 
 .botao-principal:hover {
-    background: linear-gradient(110deg, #5b21b6, #4519b0);
+    background: transparent;
+    color: var(--accent-color);
     box-shadow: 0 5px 16px rgba(109, 40, 217, 0.22);
 }
 

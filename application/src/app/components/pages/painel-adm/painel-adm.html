@@ -66,8 +66,7 @@
                 <div class="linha-campos">
                     <div class="campo">
                         <label for="dataAgenciaAdm">Data de cadastro</label>
-                        <input disabled id="dataAgenciaAdm" type="date" name="dataAgencia"
-                            [(ngModel)]="formularioAgencia.dataCadastro" readonly />
+                            <input id="dataAgenciaAdm" type="text" name="dataAgencia" [value]="formularioAgencia.dataCadastro | date:'dd/MM/yyyy'" readonly disabled/>
                     </div>
                     <div class="campo campo-codigo">
                         <label for="codigoAgenciaAdm">Código de ativação</label>

@@ -207,3 +207,21 @@ app-doughnut-chart, app-bar-chart, app-bar-standing-chart, app-line-chart {
     background-color: var(--bg-card);
     color: var(--text-primary);
 }
+
+.botao-limpar-filtros {
+    padding: 7px 12px;
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    background: var(--accent-color);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botao-limpar-filtros:hover:not(:disabled) {
+    background: transparent;
+    color: var(--accent-color);
+    box-shadow: 0 5px 16px rgb(109, 40, 217, 0.22);
+}

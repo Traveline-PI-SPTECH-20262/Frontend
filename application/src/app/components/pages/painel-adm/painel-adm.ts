@@ -5,6 +5,7 @@ import { Register } from '../../forms/register/register';
 import { RegisterAgencia } from '../../forms/register-agencia/register-agencia';
 import { Modal } from '../../modal/modal';
 import { AdminService } from '../../../services/adminservice/admin.service'; // NOVO
+import { DatePipe } from '@angular/common';
 
 // NOVO
 interface Usuario {
@@ -18,7 +19,7 @@ import { AgenciaService } from '../../../services/admAgenciaservice/admAgencia.s
 
 @Component({
   selector: 'app-painel-adm',
-  imports: [Header, Register, RegisterAgencia, FormsModule, Modal],
+  imports: [Header, Register, RegisterAgencia, FormsModule, Modal, DatePipe],
   templateUrl: './painel-adm.html',
   styleUrl: './painel-adm.css',
 })
