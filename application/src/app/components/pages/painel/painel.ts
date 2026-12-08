@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Header } from '../../header/header';
 import { PainelService } from '../../../services/painelservice/painel.service';
 import { PerfilService } from '../../../services/perfilservice/perfil.service';
-import { UsuarioModel } from '../../../models/usuario.model';
 import { AuthService } from '../../../services/userservices/auth.service';
 import { Modal } from '../../modal/modal';
 
@@ -129,8 +128,7 @@ export class Painel implements OnInit {
     private perfilService: PerfilService
   ) {
     this.idUsuario = this.authService.getToken()?.id || 0;
-    this.carregarfuncionairos();
-    this.carregarCargos();
+
   }
 
   formatarData(data: string): string {
@@ -144,11 +142,28 @@ export class Painel implements OnInit {
   }
 
   ngOnInit(): void {
-    const token: UsuarioModel | null = this.authService.getToken();
+    const idCargo = JSON.parse(localStorage.getItem('token') || '{}').usuario?.idCargo?.toString();
 
-    if (token && token.cargo !== 'Gerente') {
+    if (!idCargo) {
       window.location.href = '/main/dashboard';
+      return;
     }
+
+    this.perfilService.getPermissoes(idCargo).subscribe({
+      next: (permissoes) => {
+        const telas = permissoes?.[0]?.telas;
+        if (!telas?.split(', ').includes('Painel de Controle')) {
+          window.location.href = '/main/dashboard';
+          return;
+        }
+
+        this.carregarfuncionairos();
+        this.carregarCargos();
+      },
+      error: () => {
+        window.location.href = '/main/dashboard';
+      }
+    });
   }
 
   carregarfuncionairos(): void {

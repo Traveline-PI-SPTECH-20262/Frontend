@@ -25,8 +25,8 @@ export class Upl {
     if (!arquivo) return;
 
     const nome = arquivo.name.toLowerCase();
-    if (!nome.endsWith('.xlsx') && !nome.endsWith('.xls')) {
-      this.mensagem = 'Selecione um arquivo Excel (.xlsx ou .xls).';
+    if (!nome.endsWith('.xlsx')) {
+      this.mensagem = 'Selecione um arquivo Excel (.xlsx).';
       this.erroEnvio = true;
       return;
     }

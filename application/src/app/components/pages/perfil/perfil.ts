@@ -144,7 +144,7 @@ cancelarExclusao() {
       error: (erro) => {
         console.error('Erro ao editar perfil:', erro);
 
-        this.mensagemEdicao = 'Erro ao salvar informações';
+        this.mensagemEdicao = erro.error?.mensagem ||'Erro ao salvar informações';
         this.salvando = false;
 
         this.cdr.detectChanges();

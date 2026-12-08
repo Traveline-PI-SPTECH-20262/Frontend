@@ -39,7 +39,9 @@ export class HistoricoUpload implements OnInit {
           const carregamento: Carregamento = {
             idplanilha: item.idplanilha,
             caminho: item.caminho,
-            nome: 'Arquivo ' + item.idplanilha,
+            nome: item.caminho
+            .split('/').pop()
+            .replace(/^\d+-[0-9a-fA-F-]{36}-/, ''),
             dataHora: item.dataHora,
             situacao: item.situacao,
             dataInicio: item.dataInicio,

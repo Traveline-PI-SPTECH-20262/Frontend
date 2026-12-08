@@ -11,7 +11,7 @@
             @if (listaPermissoes.includes('Visão Geral')) {
                 <li><a [routerLink]="['/main/dashboard']" routerLinkActive="active">Visão Geral</a></li>
             }
-            @if (tipoUsuario === 'Gerente') {
+            @if (listaPermissoes.includes('Painel de Controle')) {
                 <li><a [routerLink]="['/main/painel']" routerLinkActive="active">Painel de Controle</a></li>
             }
 
